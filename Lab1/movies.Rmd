@@ -38,4 +38,38 @@ plot(movies$budget, movies$popularity)
 
 ## 2 Diga el tipo de cada una de las variables (cualitativa ordinal o nominal, cuantitativa continua, cuantitativa discreta)
 
+```{r}
+# Crear tabla de clasificación de variables
+variables <- c("id", "budget", "genres", "homePage", "productionCompany", 
+               "productionCompanyCountry", "productionCountry", "revenue", 
+               "runtime", "video", "director", "actors", "actorsPopularity", 
+               "actorsCharacter", "originalTitle", "title", "originalLanguage", 
+               "popularity", "releaseDate", "voteAvg", "voteCount", 
+               "genresAmount", "productionCoAmount", "productionCountriesAmount", 
+               "actorsAmount", "castWomenAmount", "castMenAmount", "releaseYear")
+
+tipos <- c("Cuantitativa Discreta", "Cuantitativa Continua", "Cualitativa Nominal", 
+           "Cualitativa Nominal", "Cualitativa Nominal", "Cualitativa Nominal", 
+           "Cualitativa Nominal", "Cuantitativa Continua", "Cuantitativa Continua", 
+           "Cualitativa Nominal", "Cualitativa Nominal", "Cualitativa Nominal", 
+           "Cuantitativa Continua", "Cualitativa Nominal", "Cualitativa Nominal", 
+           "Cualitativa Nominal", "Cualitativa Nominal", "Cuantitativa Continua", 
+           "Cualitativa Nominal", "Cuantitativa Continua", "Cuantitativa Discreta", 
+           "Cuantitativa Discreta", "Cuantitativa Discreta", "Cuantitativa Discreta", 
+           "Cuantitativa Discreta", "Cuantitativa Discreta", "Cuantitativa Discreta", 
+           "Cuantitativa Discreta")
+
+tabla_variables <- data.frame(Variable = variables, Tipo = tipos)
+
+# Mostrar tabla
+library(knitr)
+kable(tabla_variables, caption = "Clasificación de Variables del Dataset")
+```
+
+### Resumen de clasificación:
+- **Cuantitativas Discretas (9):** id, voteCount, genresAmount, productionCoAmount, productionCountriesAmount, actorsAmount, castWomenAmount, castMenAmount, releaseYear
+- **Cuantitativas Continuas (6):** budget, revenue, popularity, runtime, voteAvg, actorsPopularity
+- **Cualitativas Nominales (13):** genres, homePage, productionCompany, productionCompanyCountry, productionCountry, video, director, actors, actorsCharacter, originalTitle, title, originalLanguage, releaseDate
+- **Cualitativas Ordinales (0):** No hay variables ordinales en este dataset
+
 ## 3 Investigue si las variables cuantitativas siguen una distribución normal y haga una tabla de frecuencias de las variables cualitativas. Explique todos los resultados.
