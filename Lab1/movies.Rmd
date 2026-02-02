@@ -1,0 +1,41 @@
+---
+title: "lab1"
+output: html_document
+date: "2026-02-02"
+---
+```{r}
+library(readr)
+movies <- read_csv("movies_2026.csv")
+View(movies)
+```
+
+## 1) Haga una exploración rápida de sus datos, para eso haga un resumen de su conjunto de datos
+### Resumen
+```{r}
+str (movies)
+summary(movies)
+```
+### Mas peliculas por genero: 
+```{r}
+
+table(movies$genres)
+barplot(table(movies$genres), las=2)
+
+```
+### año de lanzamiento
+```{r}
+hist(movies$releaseYear, col ="red")
+```
+### duracion 
+```{r}
+summary(movies$runtime)
+boxplot(movies$runtime)
+```
+### presupuesto vs populridad
+```{r}
+plot(movies$budget, movies$popularity)
+```
+
+## 2 Diga el tipo de cada una de las variables (cualitativa ordinal o nominal, cuantitativa continua, cuantitativa discreta)
+
+## 3 Investigue si las variables cuantitativas siguen una distribución normal y haga una tabla de frecuencias de las variables cualitativas. Explique todos los resultados.
